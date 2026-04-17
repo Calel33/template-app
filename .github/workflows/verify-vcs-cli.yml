@@ -1,0 +1,42 @@
+name: Verify VCS CLI Tools
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  schedule:
+    - cron: '0 0 * * 0'
+
+jobs:
+  verify-cli-tools:
+    runs-on: ubuntu-latest
+    name: Verify VCS CLI Tools
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify GitHub CLI installation
+        run: gh --version
+
+      - name: Verify GitHub CLI authentication
+        run: gh auth status
+
+      - name: Verify GitHub API access
+        run: gh api user -q '.login'
+
+      - name: Verify Git configuration
+        run: |
+          git config --global user.name && echo "✓ Git user.name configured"
+          git config --global user.email && echo "✓ Git user.email configured"
+
+      - name: Verify repository accessibility
+        run: gh repo view ${{ github.repository }} --json nameWithOwner,isPrivate
+
+      - name: Report CLI availability
+        run: |
+          echo "=== VCS CLI Tools Verification Report ===" 
+          echo "GitHub CLI: $(gh --version)"
+          echo "Git: $(git --version)"
+          echo "User: $(gh api user -q '.login')"
+          echo "Repository: $(gh repo view --json nameWithOwner -q '.nameWithOwner')"
+          echo "✓ All VCS CLI tools verified successfully"
