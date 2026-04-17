@@ -7,19 +7,19 @@ Write-Host "=== VCS CLI Tools Verification ===" -ForegroundColor Cyan
 Write-Host ""
 
 # Check GitHub CLI
-$ghVersion = gh --version 2>&1
-if ($LASTEXITCODE -ne 0) {
+if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
   Write-Host "✗ GitHub CLI (gh) not found" -ForegroundColor Red
   exit 1
 }
+$ghVersion = gh --version | Select-Object -First 1
 Write-Host "✓ GitHub CLI: $ghVersion" -ForegroundColor Green
 
 # Check Git
-$gitVersion = git --version 2>&1
-if ($LASTEXITCODE -ne 0) {
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
   Write-Host "✗ Git not found" -ForegroundColor Red
   exit 1
 }
+$gitVersion = git --version | Select-Object -First 1
 Write-Host "✓ Git: $gitVersion" -ForegroundColor Green
 
 # Check GitHub CLI authentication
