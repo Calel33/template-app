@@ -8,6 +8,9 @@ on:
   schedule:
     - cron: '0 0 * * 0'
 
+permissions:
+  contents: read
+
 jobs:
   verify-cli-tools:
     runs-on: ubuntu-latest
@@ -19,9 +22,13 @@ jobs:
         run: gh --version
 
       - name: Verify GitHub CLI authentication
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh auth status
 
       - name: Verify GitHub API access
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api user -q '.login'
 
       - name: Verify Git configuration
@@ -30,6 +37,8 @@ jobs:
           git config --global user.email && echo "✓ Git user.email configured"
 
       - name: Verify repository accessibility
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh repo view ${{ github.repository }} --json nameWithOwner,isPrivate
 
       - name: Report CLI availability
