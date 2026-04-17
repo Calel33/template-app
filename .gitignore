@@ -84,3 +84,8 @@ bun.lockb
 *.tmp
 .temp
 /tmp
+lint-output.txt
+nul
+
+# Tool caches
+.brv/

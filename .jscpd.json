@@ -1,0 +1,30 @@
+{
+  "threshold": 10,
+  "minLines": 5,
+  "minTokens": 50,
+  "absolute": true,
+  "exitCode": 1,
+  "ignorePatterns": [
+    "node_modules",
+    ".next",
+    "dist",
+    "build",
+    "coverage",
+    ".git",
+    ".github",
+    "*.lock",
+    "pnpm-lock.yaml"
+  ],
+  "reporters": [
+    "console",
+    "json"
+  ],
+  "format": [
+    "typescript",
+    "javascript",
+    "jsx",
+    "tsx",
+    "css",
+    "scss"
+  ]
+}

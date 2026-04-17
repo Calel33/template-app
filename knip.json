@@ -1,0 +1,26 @@
+{
+  "$schema": "https://knip.dev/schema.json",
+  "entry": [
+    "app/**/*.{ts,tsx}",
+    "components/**/*.{ts,tsx}",
+    "hooks/**/*.{ts,tsx}",
+    "lib/**/*.{ts,tsx}",
+    "convex/**/*.{ts,tsx}"
+  ],
+  "project": [
+    "app/**/*.{ts,tsx}",
+    "components/**/*.{ts,tsx}",
+    "hooks/**/*.{ts,tsx}",
+    "lib/**/*.{ts,tsx}",
+    "convex/**/*.{ts,tsx}",
+    "middleware.ts",
+    "next.config.ts",
+    "postcss.config.mjs"
+  ],
+  "ignore": [
+    "prompt",
+    "prompts",
+    "research"
+  ],
+  "ignoreExportsUsedInFile": true
+}

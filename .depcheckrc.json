@@ -1,0 +1,25 @@
+{
+  "ignorePatterns": [
+    "node_modules",
+    ".next",
+    "dist",
+    "build",
+    "coverage",
+    ".git"
+  ],
+  "ignoreDirs": [
+    "node_modules",
+    ".next",
+    "dist",
+    "build"
+  ],
+  "ignoreMatches": [
+    "eslint-plugin-*",
+    "@typescript-eslint/*",
+    "@eslint/*",
+    "tailwindcss",
+    "postcss"
+  ],
+  "skipMissing": false,
+  "ignoreBinPackage": false
+}
